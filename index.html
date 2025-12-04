@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grădinițe Chișinău - Hartă</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Grădinițe în Chișinău</h2>
+<div id="map" style="width: 100%; height: 600px;"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Locații cu coordonate (hardcoded)
+    const locations = [
+        {
+            id: 1,
+            name: "Grădinița „Floarea Soarelui”",
+            phone: "+373 22 45 12 88",
+            email: "contact@floareasoarelui.md",
+            address: "Str. Miron Costin 18",
+            city: "Chișinău",
+            country: "Moldova",
+            lat: 47.05885,
+            lng: 28.84040
+        },
+        {
+            id: 2,
+            name: "Grădinița „Albinuța”",
+            phone: "+373 22 47 33 21",
+            email: "albinuța@gradinita.md",
+            address: "Str. Independenței 12",
+            city: "Chișinău",
+            country: "Moldova",
+            lat: 47.01270,
+            lng: 28.82547
+        },
+        {
+            id: 3,
+            name: "Grădinița „Steluța”",
+            phone: "+373 22 24 55 90",
+            email: "steluta@kids.md",
+            address: "Bd. Dacia 34",
+            city: "Chișinău",
+            country: "Moldova",
+            lat: 46.99935,
+            lng: 28.87342
+        }
+    ];
+
+    // Initialize map (centru Chișinău)
+    const map = L.map('map').setView([47.0105, 28.8630], 12);
+
+    // Add layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+
+    // Add markers
+    locations.forEach(loc => {
+        L.marker([loc.lat, loc.lng])
+            .addTo(map)
+            .bindPopup(`
+                <b>${loc.name}</b><br>
+                ${loc.address}, ${loc.city}<br>
+                <b>Tel:</b> ${loc.phone}<br>
+                <b>Email:</b> ${loc.email}
+            `);
+    });
+</script>
+
+</body>
+</html>
